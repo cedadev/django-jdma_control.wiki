@@ -10,7 +10,7 @@ This version will allow each such batch to have a label and some key, value pair
 
 It will ensure that one of the objects that is stored will be the manifest itself (even though that will be duplicated in the database). 
  - Proposed manifest format could closely match that of the underlying models:
-
+```
     Migration
         user
         workspace
@@ -26,8 +26,8 @@ It will ensure that one of the objects that is stored will be the manifest itsel
         path, digest
         ...
         path, digest
-    
- - The app is responsible for checksums.  They are first calculated when the files are migrated (PUT) to the external storage.  They are calculated again in the VERIFY stage to be compared with the initial checksums.
+``` or it could exploit an extension to an external manifest format.   
+ - The app is responsible for checksums.  They are first calculated when the files are migrated (PUT) to the external storage.  They are calculated again in the VERIFY stage to be compared with the initial checksums. _Where and how is server parallelism defined? This could be very expensive_
 
 It will have the first version of a backend abstraction suitable for using both tape and an object store as the backend. Some developer testing of the object store backend will have taken place, but the deployed version will not actually write to, or read from, an object store.
 
@@ -44,7 +44,7 @@ The client will be able to:
 Will be able to
 - read and write to an object store via an S3 API, and configure the S3 end-point appropriately. 
      - does this mean create a bucket, or use a bucket that exists already?
-       Current thinking is that a bucket will be created for each workspace.  It will be created if it doesn't already exist, or added to if it already does.
+       Current thinking is that a bucket will be created for each workspace.  It will be created if it doesn't already exist, or added to if it already does. _Could a user maintain their own inventory outside of the server, and use AWS?_
 
 - handle nested directories in a sensible way, allowing retrieval of sub-directories only, with or without children. 
 - include a client that can walk the batches and potentially identify a set of files for a one batch retrieval from multiple batches.
