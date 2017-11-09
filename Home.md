@@ -2,15 +2,32 @@
 
 ### V1 - Basic functionality for testing
 
-Allows users to bundle up a directory (flat directory with no nesting?) as a batch and write it to tape and subsequently retrieve the entire batch of files.
+Allows users to bundle up a directory as a batch and write it to tape and subsequently retrieve the entire batch of files.  This directory may have subdirectories but have no nesting - i.e. there is no recorded relationship between the files, directory and subdirectories beyond that which is encoded in the file path.
 
 Filenames will include the full directory path.
 
-This version will allow each such batch to have a label and some key,value pairs of metadata.
+This version will allow each such batch to have a label and some key, value pairs of metadata, using a dictionary rather than taggit module (probably).
 
 It will ensure that one of the objects that is stored will be the manifest itself (even though that will be duplicated in the database). 
- - Does the manifest format need definition?
- - Who is responsible for checksums, the app, or the backend, or should it be optionally the app otherwise the backend?
+ - Proposed manifest format could closely match that of the underlying models:
+
+    Migration
+        user
+        workspace
+        external_id
+        label
+        registered_date
+        original_path
+        unix_user_id
+        unix_group_id
+        unix_permission
+    MigrationFiles
+        path, digest (checksum)
+        path, digest
+        ...
+        path, digest
+    
+ - The app is responsible for checksums.  They are first calculated when the files are migrated (PUT) to the external storage.  They are calculated again in the VERIFY stage to be compared with the initial checksums.
 
 It will have the first version of a backend abstraction suitable for using both tape and an object store as the backend. Some developer testing of the object store backend will have taken place, but the deployed version will not actually write to, or read from, an object store.
 
@@ -27,6 +44,8 @@ The client will be able to:
 Will be able to
 - read and write to an object store via an S3 API, and configure the S3 end-point appropriately. 
      - does this mean create a bucket, or use a bucket that exists already?
+       Current thinking is that a bucket will be created for each workspace.  It will be created if it doesn't already exist, or added to if it already does.
+
 - handle nested directories in a sensible way, allowing retrieval of sub-directories only, with or without children. 
 - include a client that can walk the batches and potentially identify a set of files for a one batch retrieval from multiple batches.
 - request batches to be migrated between tape and object store and vice-versa as well as to/from disk.
