@@ -29,6 +29,7 @@ Will be able to
      - does this mean create a bucket, or use a bucket that exists already?
 - handle nested directories in a sensible way, allowing retrieval of sub-directories only, with or without children. 
 - include a client that can walk the batches and potentially identify a set of files for a one batch retrieval from multiple batches.
+- request batches to be migrated between tape and object store and vice-versa as well as to/from disk.
 
 A future app may wrap around this one to provide more sophisticated metadata handling, possibly include reading and writing information to a NOSQL database associated with the batches.
 
